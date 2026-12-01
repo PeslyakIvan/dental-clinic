@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Новая запись{% endblock %}
+{% block content %}
+<h2 class="mb-3"><i class="fas fa-calendar-plus"></i> Новая запись</h2>
+<form method="POST" class="card p-4">
+    <div class="mb-3">
+        <label class="form-label">Пациент</label>
+        <select name="patient_id" class="form-select" required>
+            <option value="">Выберите...</option>
+            {% for p in patients %}<option value="{{ p.id }}">{{ p.full_name }}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Врач</label>
+        <select name="doctor_id" class="form-select" required>
+            <option value="">Выберите...</option>
+            {% for d in doctors %}<option value="{{ d.id }}">{{ d.full_name }} ({{ d.specialty }})</option>{% endfor %}
+        </select>
+    </div>
+    <div class="mb-3"><label class="form-label">Дата</label><input type="date" name="appointment_date" class="form-control" required></div>
+    <div class="mb-3"><label class="form-label">Время</label><input type="time" name="appointment_time" class="form-control" required></div>
+    <div><button class="btn btn-success"><i class="fas fa-save"></i> Сохранить</button> <a href="/appointments" class="btn btn-secondary">Отмена</a></div>
+</form>
+{% endblock %}

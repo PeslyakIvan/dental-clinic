@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Записи{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+    <h2><i class="fas fa-calendar-check text-primary"></i> Записи</h2>
+    <div>
+        {% if session.get('role') == 'admin' %}
+            <a class="btn btn-success" href="/appointments/add"><i class="fas fa-plus"></i> Новая запись</a>
+        {% endif %}
+    </div>
+</div>
+
+<table class="table table-hover table-bordered">
+    <thead class="table-primary">
+        <tr>
+            <th>ID</th>
+            <th>Дата</th>
+            <th>Время</th>
+            <th>Пациент</th>
+            <th>Врач</th>
+            <th>Статус</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for a in appointments %}
+        <tr>
+            <td>{{ a[0] }}</td>
+            <td>{{ a[1] }}</td>
+            <td>{{ a[2] }}</td>
+            <td>{{ a[3] }}</td>
+            <td>{{ a[4] }}</td>
+            <td>
+                {% if a[5] == 'completed' %}
+                    <span class="badge bg-success">Проведён</span>
+                {% elif a[5] == 'scheduled' %}
+                    <span class="badge bg-warning text-dark">Запланирован</span>
+                {% elif a[5] == 'cancelled' %}
+                    <span class="badge bg-danger">Отменён</span>
+                {% else %}
+                    <span class="badge bg-secondary">{{ a[5] }}</span>
+                {% endif %}
+            </td>
+            <td>
+                <!-- КНОПКИ ИЗМЕНЕНИЯ СТАТУСА -->
+                {% if a[5] == 'scheduled' %}
+                    <a href="/appointments/complete/{{ a[0] }}" class="btn btn-success btn-sm" title="Провести приём">
+                        <i class="fas fa-check"></i>
+                    </a>
+                    <a href="/appointments/cancel/{{ a[0] }}" class="btn btn-danger btn-sm" title="Отменить запись" onclick="return confirm('Отменить запись?')">
+                        <i class="fas fa-times"></i>
+                    </a>
+                {% elif a[5] == 'completed' %}
+                    <a href="/appointments/reset/{{ a[0] }}" class="btn btn-warning btn-sm" title="Вернуть в запланированные">
+                        <i class="fas fa-undo"></i>
+                    </a>
+                {% elif a[5] == 'cancelled' %}
+                    <a href="/appointments/reset/{{ a[0] }}" class="btn btn-warning btn-sm" title="Вернуть в запланированные">
+                        <i class="fas fa-undo"></i>
+                    </a>
+                {% endif %}
+                <!-- УДАЛЕНИЕ -->
+                <a href="/appointments/delete/{{ a[0] }}" 
+                   class="btn btn-danger btn-sm" 
+                   onclick="return confirm('Удалить запись №{{ a[0] }}?')">
+                   <i class="fas fa-trash"></i>
+                </a>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

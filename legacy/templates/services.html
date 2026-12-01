@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Услуги{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+    <h2><i class="fas fa-tooth text-primary"></i> Услуги</h2>
+    <div>
+        {% if session.get('role') == 'admin' %}
+            <a class="btn btn-success" href="/services/add"><i class="fas fa-plus"></i> Добавить</a>
+        {% endif %}
+    </div>
+</div>
+
+<table class="table table-hover table-bordered">
+    <thead class="table-primary">
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Категория</th>
+            <th>Цена (BYN)</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for s in services %}
+        <tr>
+            <td>{{ s[0] }}</td>
+            <td>{{ s[1] }}</td>
+            <td>{{ s[2] }}</td>
+            <td>{{ s[3] }}</td>
+            <td>
+                <a href="/services/delete/{{ s[0] }}" 
+                   class="btn btn-danger btn-sm" 
+                   onclick="return confirm('Удалить услугу {{ s[1] }}?')">
+                   <i class="fas fa-trash"></i>
+                </a>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Лечение{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+    <h2><i class="fas fa-notes-medical text-primary"></i> Оказанные услуги</h2>
+    <div>
+        <a class="btn btn-success" href="/treatments/add"><i class="fas fa-plus"></i> Внести лечение</a>
+    </div>
+</div>
+
+<table class="table table-hover table-bordered">
+    <thead class="table-primary">
+        <tr>
+            <th>Запись</th>
+            <th>Дата</th>
+            <th>Пациент</th>
+            <th>Услуга</th>
+            <th>Кол-во</th>
+            <th>Стоимость</th>
+            {% if session.get('role') == 'admin' %}
+                <th>Действия</th>
+            {% endif %}
+        </tr>
+    </thead>
+    <tbody>
+    {% for t in treatments %}
+        <tr>
+            <td>{{ t[0] }}</td>
+            <td>{{ t[1] }}</td>
+            <td>{{ t[2] }}</td>
+            <td>{{ t[3] }}</td>
+            <td>{{ t[4] }}</td>
+            <td>{{ t[5] }}</td>
+            {% if session.get('role') == 'admin' %}
+                <td>
+                    <a href="/treatments/delete/{{ t[0] }}/{{ t[1] }}" 
+                       class="btn btn-danger btn-sm" 
+                       onclick="return confirm('Удалить?')">
+                       <i class="fas fa-trash"></i>
+                    </a>
+                </td>
+            {% endif %}
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

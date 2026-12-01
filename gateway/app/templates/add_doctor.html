@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Добавить врача{% endblock %}
+{% block content %}
+<h2 class="mb-3"><i class="fas fa-user-md"></i> Добавить врача</h2>
+<form method="POST" class="card p-4">
+    <div class="mb-3"><label class="form-label">ФИО</label><input name="full_name" class="form-control" required></div>
+    <div class="mb-3"><label class="form-label">Специализация</label><input name="specialty" class="form-control" required></div>
+    <div class="mb-3"><label class="form-label">Телефон</label><input name="phone" class="form-control" required></div>
+    <div class="mb-3"><label class="form-label">Email</label><input name="email" type="email" class="form-control" required></div>
+    <div class="mb-3"><label class="form-label">Дата найма</label><input name="hire_date" type="date" class="form-control" required></div>
+    <div><button class="btn btn-success"><i class="fas fa-save"></i> Сохранить</button> <a href="/doctors" class="btn btn-secondary">Отмена</a></div>
+</form>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Записи{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h2><i class="fas fa-calendar-check text-success"></i> Записи</h2>
+    <a class="btn btn-success" href="/appointments/add"><i class="fas fa-plus"></i> Новая запись</a>
+</div>
+<table class="table table-hover table-bordered">
+    <thead class="table-primary"><tr><th>ID</th><th>Дата</th><th>Время</th><th>Пациент</th><th>Врач</th><th>Статус</th><th>Действия</th></tr></thead>
+    <tbody>
+    {% for a in appointments %}
+        <tr>
+            <td>{{ a.id }}</td>
+            <td>{{ a.appointment_date }}</td>
+            <td>{{ a.appointment_time }}</td>
+            <td>{{ a.patient_name or a.patient_id }}</td>
+            <td>{{ a.doctor_name or a.doctor_id }}</td>
+            <td>
+                {% if a.status == 'completed' %}<span class="badge bg-success">Проведён</span>
+                {% elif a.status == 'scheduled' %}<span class="badge bg-warning text-dark">Запланирован</span>
+                {% elif a.status == 'cancelled' %}<span class="badge bg-danger">Отменён</span>
+                {% else %}<span class="badge bg-secondary">{{ a.status }}</span>{% endif %}
+            </td>
+            <td class="d-flex gap-1 flex-wrap">
+                {% if a.status == 'scheduled' %}
+                <form method="POST" action="/appointments/{{ a.id }}/status"><input type="hidden" name="status" value="completed"><button class="btn btn-success btn-sm" title="Проведён"><i class="fas fa-check"></i></button></form>
+                <form method="POST" action="/appointments/{{ a.id }}/status"><input type="hidden" name="status" value="cancelled"><button class="btn btn-warning btn-sm" title="Отменить"><i class="fas fa-times"></i></button></form>
+                {% else %}
+                <form method="POST" action="/appointments/{{ a.id }}/status"><input type="hidden" name="status" value="scheduled"><button class="btn btn-secondary btn-sm" title="Вернуть в расписание"><i class="fas fa-undo"></i></button></form>
+                {% endif %}
+                {% if current_role == 'admin' %}
+                <form method="POST" action="/appointments/delete/{{ a.id }}" onsubmit="return confirm('Удалить запись?')"><button class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></button></form>
+                {% endif %}
+            </td>
+        </tr>
+    {% else %}<tr><td colspan="7" class="text-center text-muted">Нет данных</td></tr>{% endfor %}
+    </tbody>
+</table>
+{% endblock %}

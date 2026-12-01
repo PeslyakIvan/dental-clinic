@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+    <div class="bg-white p-4 rounded-4 shadow-sm mb-4">
+        <h1 class="display-4">🦷 Добро пожаловать</h1>
+        <p class="lead">Управление стоматологической клиникой.</p>
+        <hr class="my-3">
+        <p>Выберите раздел для работы:</p>
+    </div>
+
+    <div class="row">
+        {% if session.get('role') == 'admin' %}
+            <div class="col-md-3">
+                <div class="card text-center p-3 shadow-sm">
+                    <i class="fas fa-users fa-3x text-primary"></i>
+                    <h4 class="mt-2">Пациенты</h4>
+                    <a class="btn btn-primary btn-sm mt-2" href="/patients">Перейти</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center p-3 shadow-sm">
+                    <i class="fas fa-user-md fa-3x text-primary"></i>
+                    <h4 class="mt-2">Врачи</h4>
+                    <a class="btn btn-primary btn-sm mt-2" href="/doctors">Перейти</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center p-3 shadow-sm">
+                    <i class="fas fa-tooth fa-3x text-primary"></i>
+                    <h4 class="mt-2">Услуги</h4>
+                    <a class="btn btn-primary btn-sm mt-2" href="/services">Перейти</a>
+                </div>
+            </div>
+        {% endif %}
+        <div class="col-md-3">
+            <div class="card text-center p-3 shadow-sm">
+                <i class="fas fa-calendar-check fa-3x text-primary"></i>
+                <h4 class="mt-2">Записи</h4>
+                <a class="btn btn-primary btn-sm mt-2" href="/appointments">Перейти</a>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center p-3 shadow-sm">
+                <i class="fas fa-notes-medical fa-3x text-primary"></i>
+                <h4 class="mt-2">Лечение</h4>
+                <a class="btn btn-primary btn-sm mt-2" href="/treatments">Перейти</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,31 @@
+import time
+
+from fastapi import FastAPI
+from sqlalchemy.exc import OperationalError
+
+from .db import Base, SessionLocal, engine
+from .routers import appointments
+from .seed import seed_data
+
+app = FastAPI(title="Appointments Service", version="1.0.0")
+app.include_router(appointments.router)
+
+
+@app.on_event("startup")
+def on_startup():
+    for _ in range(30):
+        try:
+            Base.metadata.create_all(bind=engine)
+            break
+        except OperationalError:
+            time.sleep(2)
+    db = SessionLocal()
+    try:
+        seed_data(db)
+    finally:
+        db.close()
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "service": "appointments-service"}

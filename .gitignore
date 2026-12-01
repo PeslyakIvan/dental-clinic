@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs / temp
+*.log
+*.tmp
+*.bak
+
+# Docker local data
+postgres_data*/
+*.pid
+
+# Local SQLite runtime
+*.db
+*.sqlite
+*.sqlite3
+
+# Legacy artifacts
+legacy/*.png
+legacy/*.csv
+legacy/*.docx
