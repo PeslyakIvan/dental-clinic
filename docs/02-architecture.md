@@ -2,17 +2,17 @@
 
 ## TL;DR
 
-Система использует микросервисную архитектуру: Flask Gateway/UI принимает запросы браузера, вызывает FastAPI-сервисы по REST JSON, каждый сервис владеет своей PostgreSQL-базой. Межсервисные проверки выполняются синхронно по HTTP.
+Система использует микросервисную архитектуру: Flask Gateway/UI принимает запросы браузера, вызывает FastAPI-сервисы по REST JSON, каждый сервис владеет своей SQLite-базой. Межсервисные проверки выполняются синхронно по HTTP.
 
 ## Компоненты
 
 | Компонент | Технология | Ответственность |
 |---|---|---|
 | Gateway / UI | Flask, Jinja2, Bootstrap | Единая точка входа, HTML UI, JWT-сессия браузера, проксирование в сервисы |
-| Users Service | FastAPI, SQLAlchemy, PostgreSQL | Пользователи, auth/JWT, пациенты, врачи |
-| Appointments Service | FastAPI, SQLAlchemy, PostgreSQL | Записи на приём, статусы, проверка слотов, проверка doctor/patient через users-service |
-| Billing Service | FastAPI, SQLAlchemy, PostgreSQL | Каталог услуг, treatments/счёт, проверка appointment через appointments-service |
-| users-db / appointments-db / billing-db | PostgreSQL 16 | Изолированные хранилища данных |
+| Users Service | FastAPI, SQLAlchemy, SQLite | Пользователи, auth/JWT, пациенты, врачи |
+| Appointments Service | FastAPI, SQLAlchemy, SQLite | Записи на приём, статусы, проверка слотов, проверка doctor/patient через users-service |
+| Billing Service | FastAPI, SQLAlchemy, SQLite | Каталог услуг, treatments/счёт, проверка appointment через appointments-service |
+| users.db / appointments.db / billing.db | SQLite | Изолированные файлы баз данных внутри сервисов |
 
 ## Диаграмма компонентов
 
@@ -23,9 +23,9 @@ graph TD
     G -->|REST JSON| A[Appointments Service :8002]
     G -->|REST JSON| BL[Billing Service :8003]
 
-    U --> UDB[(users-db)]
-    A --> ADB[(appointments-db)]
-    BL --> BDB[(billing-db)]
+    U --> UDB[(users.db)]
+    A --> ADB[(appointments.db)]
+    BL --> BDB[(billing.db)]
 
     A -->|GET /doctors/{id}, /patients/{id}| U
     BL -->|GET /appointments/{id}| A
@@ -94,4 +94,5 @@ sequenceDiagram
 - **Database per Service**: исключает shared DB coupling; cross-service FK заменены ID + REST-проверками.
 - **JWT**: users-service выпускает токен; gateway хранит его в session cookie и передаёт в `Authorization: Bearer`.
 - **Gateway как UI BFF**: шаблоны Jinja переиспользуются, gateway агрегирует данные из сервисов.
-- **Healthchecks**: docker-compose ждёт healthy DB/сервисы перед запуском зависимых компонентов.
+- **Запуск**: `run_local.py` поднимает сервисы, проверяет `/health` и выводит ссылки для демо.
+

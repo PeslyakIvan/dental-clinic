@@ -11,7 +11,7 @@ gantt
     title Roadmap стоматологической системы
     dateFormat  YYYY-MM-DD
     section MVP
-    Docs + UML + Docker Compose        :done, m1, 2026-05-01, 1d
+    Docs + UML + локальный запуск         :done, m1, 2026-05-01, 1d
     Users/Appointments/Billing services:done, m2, 2026-05-01, 1d
     Gateway UI + seed + smoke check    :done, m3, 2026-05-01, 1d
     section Phase 2
@@ -21,7 +21,7 @@ gantt
     section Phase 3
     Notifications/Email                :p3a, 2026-06-01, 7d
     Observability/metrics              :p3b, 2026-06-05, 7d
-    Kubernetes/production hardening     :p3c, 2026-06-10, 10d
+    Production hardening     :p3c, 2026-06-10, 10d
 ```
 
 ## Phase 2
@@ -40,3 +40,4 @@ gantt
 | Уведомления | Напоминания о приёмах |
 | Event-driven интеграция | Меньше синхронной связности |
 | Мониторинг/трейсинг | Production observability |
+

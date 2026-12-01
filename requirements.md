@@ -8,17 +8,17 @@
 
 ### Bounded contexts / микросервисы
 
-1. **Users Service (`users-service`)** — auth/JWT, пользователи, роли, пациенты, врачи. БД: `users-db`.
-2. **Appointments Service (`appointments-service`)** — записи на приём, статусы, проверка слотов, проверка doctor/patient через users-service. БД: `appointments-db`.
-3. **Billing Service (`billing-service`)** — каталог услуг, treatments/счёт, проверка appointment через appointments-service. БД: `billing-db`.
+1. **Users Service (`users-service`)** — auth/JWT, пользователи, роли, пациенты, врачи. БД: `users.db` (SQLite).
+2. **Appointments Service (`appointments-service`)** — записи на приём, статусы, проверка слотов, проверка doctor/patient через users-service. БД: `appointments.db` (SQLite).
+3. **Billing Service (`billing-service`)** — каталог услуг, treatments/счёт, проверка appointment через appointments-service. БД: `billing.db` (SQLite).
 4. **API Gateway (`gateway`)** — единая точка входа, UI (Flask+Jinja), маршрутизация REST-запросов к сервисам.
 
 ## 2. Нефункциональные требования
 
-- Database per Service — у каждого сервиса своя PostgreSQL БД.
+- Database per Service — у каждого сервиса своя SQLite-база.
 - Взаимодействие только через REST JSON.
 - JWT-аутентификация; пароли хешируются.
-- Запуск всей системы одной командой: `docker compose up --build`.
+- Запуск всей системы одной командой: `python run_local.py`.
 - Seed/demo данные создаются автоматически при старте.
 
 ## 3. Риски 
@@ -102,5 +102,5 @@ graph TD
 
 ## 5. MVP
 
-Входит: логин/JWT, CRUD пациентов/врачей/услуг, создание записи с проверкой слота, смена статуса, фиксация лечения, seed-данные, Docker Compose, docs 01-08.  
+Входит: логин/JWT, CRUD пациентов/врачей/услуг, создание записи с проверкой слота, смена статуса, фиксация лечения, seed-данные, запуск одной командой, docs 01-08.  
 Не входит: уведомления, платёжный шлюз, patient self-service, production observability.

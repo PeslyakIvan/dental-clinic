@@ -15,13 +15,13 @@ app.include_router(doctors.router)
 
 @app.on_event("startup")
 def on_startup():
-    # wait for DB in compose
+    # Create tables and seed demo data; SQLite file is local per service.
     for _ in range(30):
         try:
             Base.metadata.create_all(bind=engine)
             break
         except OperationalError:
-            time.sleep(2)
+            time.sleep(1)
     db = SessionLocal()
     try:
         seed_data(db)

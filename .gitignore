@@ -27,8 +27,7 @@ desktop.ini
 *.tmp
 *.bak
 
-# Docker local data
-postgres_data*/
+# Runtime/local data
 *.pid
 
 # Local SQLite runtime

@@ -4,25 +4,12 @@
 
 ## TL;DR
 
-- **Архитектура**: API Gateway + 3 микросервиса + 3 PostgreSQL (Database per Service).
-- **Стек**: Python, FastAPI (сервисы), Flask + Jinja2 (Gateway/UI), PostgreSQL, SQLAlchemy, JWT, Docker Compose.
+- **Архитектура**: API Gateway + 3 микросервиса + 3 изолированные SQLite-БД (Database per Service).
+- **Стек**: Python, FastAPI (сервисы), Flask + Jinja2 (Gateway/UI), SQLite, SQLAlchemy, JWT.
 - **MVP**: авторизация, управление пациентами и врачами, запись на приём с проверкой пересечений слотов, каталог услуг, фиксация лечения/счёт.
-- **Запуск**: `docker compose up --build` — поднимает всю систему одной командой, seed-данные создаются автоматически.
+- **Запуск**: `python run_local.py` — поднимает всю систему одной командой, seed-данные создаются автоматически.
 
-## Быстрый старт (Docker)
-
-```bash
-cp .env.example .env
-docker compose up --build
-```
-
-## Быстрый локальный запуск без Docker
-
-Для демонстрации без Docker Desktop можно запустить все сервисы локально одной командой. В этом режиме каждый микросервис автоматически использует свою SQLite-базу (Database per Service):
-
-- `services/users-service/users.db`
-- `services/appointments-service/appointments.db`
-- `services/billing-service/billing.db`
+## Быстрый старт
 
 ```bash
 python run_local.py
@@ -30,11 +17,16 @@ python run_local.py
 
 Скрипт:
 - создаёт `.venv` и устанавливает зависимости всех модулей;
-- создаёт `.env` из `.env.local.example` (если `.env` отсутствует);
+- создаёт `.env` (если `.env` отсутствует);
 - запускает 4 процесса: users/appointments/billing/gateway;
 - показывает ссылки и учётные данные; по `Ctrl+C` останавливает все процессы.
 
-Логи: `.local-logs/`. Docker-конфигурация (`docker-compose.yml`, PostgreSQL) сохранена без изменений.
+Каждый микросервис использует свою SQLite-базу (Database per Service):
+- `services/users-service/users.db`
+- `services/appointments-service/appointments.db`
+- `services/billing-service/billing.db`
+
+Логи: `.local-logs/`.
 
 После запуска:
 
@@ -75,9 +67,9 @@ python run_local.py
 │       └── img/
 ├── gateway/                      # Flask UI + routing/auth proxy
 ├── services/
-│   ├── users-service/            # Auth, patients, doctors, users-db
-│   ├── appointments-service/     # Appointments, slot validation, appointments-db
-│   └── billing-service/          # Services catalog, treatments, billing-db
+│   ├── users-service/            # Auth, patients, doctors, users.db
+│   ├── appointments-service/     # Appointments, slot validation, appointments.db
+│   └── billing-service/          # Services catalog, treatments, billing.db
 └── legacy/                       # Старый монолит и нерелевантные файлы
 ```
 
@@ -112,7 +104,7 @@ graph TD
 
 ## Принципы реализации
 
-- **Database per Service**: сервисы не делят БД и не импортируют модели друг друга. В Docker — отдельные PostgreSQL; в локальном режиме без Docker — отдельные SQLite файлы.
+- **Database per Service**: сервисы не делят БД и не импортируют модели друг друга. Каждый сервис использует свою SQLite-базу.
 - **REST JSON**: межсервисное взаимодействие только через HTTP API.
 - **JWT**: users-service выдаёт токен, gateway/сервисы проверяют доступ.
 - **Проверка слотов**: appointments-service запрещает двойную запись врача на одно время (`UNIQUE` + проверка).

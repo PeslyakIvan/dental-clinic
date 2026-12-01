@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-One-command local launcher (no Docker).
+One-command local launcher.
 Runs users, appointments, billing services and gateway on localhost ports
 using SQLite databases per service.
 """
@@ -76,7 +76,6 @@ def ensure_dependencies():
         try:
             run([str(VENV_PYTHON), "-m", "pip", "install", "-r", str(req_path)])
         except subprocess.CalledProcessError:
-            # Local no-Docker mode uses SQLite; psycopg2-binary may have no wheel for some Python versions.
             log(f"[warn] Bulk install failed for {svc['name']}, retrying package-by-package...")
             for raw in req_path.read_text(encoding="utf-8").splitlines():
                 pkg = raw.strip()
@@ -84,11 +83,8 @@ def ensure_dependencies():
                     continue
                 try:
                     run([str(VENV_PYTHON), "-m", "pip", "install", pkg])
-                except subprocess.CalledProcessError as e:
-                    if "psycopg2" in pkg.lower():
-                        log(f"[warn] Skipping {pkg} (not needed for SQLite local mode): {e}")
-                        continue
-                    # Compatibility fallback for newer Python versions (e.g. 3.14)
+                except subprocess.CalledProcessError:
+                    # Compatibility fallback for newer Python versions
                     base_name = pkg.split("==")[0].split(">=")[0].split("<=")[0].split("[")[0].strip()
                     log(f"[warn] Retrying {pkg} as {base_name} (unpinned) for Python compatibility...")
                     run([str(VENV_PYTHON), "-m", "pip", "install", base_name])
@@ -100,16 +96,9 @@ def ensure_env_file():
         log("[setup] .env already exists, leaving as-is.")
         return
 
-    example = ROOT / ".env.local.example"
-    if example.exists():
-        shutil.copyfile(example, env_path)
-        log("[setup] Created .env from .env.local.example")
-        return
-
     env_path.write_text(
         "\n".join(
             [
-                "DB_ENGINE=sqlite",
                 "JWT_SECRET=local-dev-secret",
                 "JWT_ALGORITHM=HS256",
                 "JWT_EXPIRE_MINUTES=480",
@@ -182,8 +171,6 @@ def main():
     ensure_env_file()
     ensure_dependencies()
     base_env = load_env_file()
-    # Force local SQLite mode unless explicitly overridden by user in .env
-    base_env.setdefault("DB_ENGINE", "sqlite")
     base_env.setdefault("USERS_SERVICE_URL", "http://127.0.0.1:8001")
     base_env.setdefault("APPOINTMENTS_SERVICE_URL", "http://127.0.0.1:8002")
     base_env.setdefault("BILLING_SERVICE_URL", "http://127.0.0.1:8003")
@@ -233,7 +220,7 @@ def main():
             raise RuntimeError("Some services failed to start. Check .local-logs/*.log")
 
         log("\n" + "=" * 72)
-        log("Stomatology microservices are running locally (no Docker).")
+        log("Stomatology microservices are running locally.")
         log("UI:          http://127.0.0.1:5000")
         log("Users API:   http://127.0.0.1:8001/docs")
         log("Appts API:   http://127.0.0.1:8002/docs")
