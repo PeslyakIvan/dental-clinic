@@ -67,7 +67,7 @@ sequenceDiagram
     participant GW as API Gateway
     participant AS as Appointments Service
     participant US as Users Service
-    participant DB as appointments-db
+    participant DB as appointments.db
 
     U->>GW: POST /appointments/add
     GW->>AS: POST /appointments (JWT)
@@ -93,9 +93,9 @@ graph TD
     GW --> US[Users Service :8001\nFastAPI]
     GW --> AS[Appointments Service :8002\nFastAPI]
     GW --> BS[Billing Service :8003\nFastAPI]
-    US --> UDB[(users-db\nPostgres)]
-    AS --> ADB[(appointments-db\nPostgres)]
-    BS --> BDB[(billing-db\nPostgres)]
+    US --> UDB[(users.db\nSQLite)]
+    AS --> ADB[(appointments.db\nSQLite)]
+    BS --> BDB[(billing.db\nSQLite)]
     AS -. REST .-> US
     BS -. REST .-> AS
 ```

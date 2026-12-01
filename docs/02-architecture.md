@@ -27,8 +27,8 @@ graph TD
     A --> ADB[(appointments.db)]
     BL --> BDB[(billing.db)]
 
-    A -->|GET /doctors/{id}, /patients/{id}| U
-    BL -->|GET /appointments/{id}| A
+    A -->|"GET /doctors/{id}, /patients/{id}"| U
+    BL -->|"GET /appointments/{id}"| A
 ```
 
 ## Sequence: создание записи на приём
@@ -39,7 +39,7 @@ sequenceDiagram
     participant GW as Gateway
     participant AS as Appointments Service
     participant US as Users Service
-    participant DB as appointments-db
+    participant DB as appointments.db
 
     Admin->>GW: POST /appointments/add
     GW->>AS: POST /appointments (JWT)

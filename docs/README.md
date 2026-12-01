@@ -17,9 +17,3 @@
 | 07 | [Дорожная карта](./07-roadmap.md) | MVP, Phase 2, Phase 3 |
 | 08 | [Use Cases](./08-use-cases.md) | UML Use Case диаграммы и трассируемость |
 
-## Как читать
-
-1. Начните с [01-business-requirements.md](./01-business-requirements.md) — границы MVP.
-2. Посмотрите [02-architecture.md](./02-architecture.md) и [05-data-model.md](./05-data-model.md) — как система устроена.
-3. Проверьте [03-risks.md](./03-risks.md) и [06-testing-strategy.md](./06-testing-strategy.md) перед запуском/демо.
-4. Для защиты проекта используйте [08-use-cases.md](./08-use-cases.md) и диаграммы Mermaid (рендерятся GitHub автоматически).

@@ -49,9 +49,10 @@ python run_local.py
 ```text
 .
 ├── README.md
-├── REQUIREMENTS.md
-├── docker-compose.yml
-├── .env.example
+├── requirements.md
+├── run_local.py
+├── .env                      # создаётся автоматически, в git не хранится
+├── .gitignore
 ├── docs/
 │   ├── README.md
 │   ├── 01-business-requirements.md
@@ -82,12 +83,12 @@ graph TD
     GW --> AS[Appointments Service :8002]
     GW --> BS[Billing Service :8003]
 
-    US --> UDB[(users-db)]
-    AS --> ADB[(appointments-db)]
-    BS --> BDB[(billing-db)]
+    US --> UDB[(users.db)]
+    AS --> ADB[(appointments.db)]
+    BS --> BDB[(billing.db)]
 
-    AS -. REST: проверка врача/пациента .-> US
-    BS -. REST: проверка записи .-> AS
+    AS -. "REST: проверка врача/пациента" .-> US
+    BS -. "REST: проверка записи" .-> AS
 ```
 
 ## Документация

@@ -4,7 +4,7 @@
 
 Каждый сервис владеет своей БД. Связи между сервисами реализуются через внешние идентификаторы (`doctor_id`, `patient_id`, `appointment_id`) и REST-проверки, без межбазовых FK.
 
-## ER: Users Service (`users-db`)
+## ER: Users Service (`users.db`)
 
 ```mermaid
 erDiagram
@@ -34,7 +34,7 @@ erDiagram
     DOCTORS ||--o| USERS : "has account"
 ```
 
-## ER: Appointments Service (`appointments-db`)
+## ER: Appointments Service (`appointments.db`)
 
 ```mermaid
 erDiagram
@@ -51,7 +51,7 @@ erDiagram
 
 **Ограничения:** `UNIQUE(doctor_id, appointment_date, appointment_time)`, индекс по doctor/date, статус в `scheduled|completed|cancelled`.
 
-## ER: Billing Service (`billing-db`)
+## ER: Billing Service (`billing.db`)
 
 ```mermaid
 erDiagram
