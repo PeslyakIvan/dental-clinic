@@ -13,7 +13,7 @@ erDiagram
         string username UK
         string password_hash
         string role
-        int doctor_id FK_nullable
+        int doctor_id FK "nullable"
         datetime created_at
     }
     DOCTORS {
@@ -31,7 +31,7 @@ erDiagram
         string email
         date registration_date
     }
-    DOCTORS ||--o| USERS : "может иметь учётку"
+    DOCTORS ||--o| USERS : "has account"
 ```
 
 ## ER: Appointments Service (`appointments-db`)
